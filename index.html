@@ -1,13 +1,360 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food Orders App</title>
+  <title>سوق الأوردرات — كتالوج المنتجات</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fff7f2;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --primary-soft: #ffedd5;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #fed7aa;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 28px 0;
+      border-bottom: 4px solid var(--primary-soft);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .brand p {
+      color: #ffedd5;
+      font-size: 0.95rem;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 10px;
+      transition: background 0.2s ease, transform 0.15s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .wa-btn:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-1px);
+    }
+
+    .wa-btn-sm {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    /* Notice Banner */
+    .notice {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 24px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .notice strong {
+      color: var(--primary-dark);
+    }
+
+    /* Navigation Tabs */
+    .nav-pills {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-pills a:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+    }
+
+    .count-badge {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.05);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.8em;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 2px solid var(--border);
+      padding: 28px 0;
+      margin-top: 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-inner h3 {
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .footer-inner p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
 </head>
 <body>
-  <h1>Food Orders App</h1>
-  <p>Starter page ready for Cloudflare deployment.</p>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>بركة فود — كتالوج المنتجات</h1>
+        <p>صفحة عرض فقط — تواصل معنا عبر واتساب للطلب والاستفسار</p>
+      </div>
+      <a class="wa-btn" data-wa-general href="#" target="_blank" rel="noopener noreferrer">
+        تواصل واتساب للطلب
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      <div>
+        <strong>تنويه:</strong> هذه الصفحة مخصصة لعرض المنتجات فقط ولا يوجد بها شراء مباشر. لو حابب تطلب أي منتج، تواصل معنا على واتساب.
+      </div>
+      <a class="wa-btn" data-wa-general href="#" target="_blank" rel="noopener noreferrer">
+        واتساب مباشر
+      </a>
+    </div>
+
+    <nav class="nav-pills" aria-label="أقسام المنتجات">
+      <a href="#frozen">قسم المجمدات (10)</a>
+      <a href="#chilled">قسم الثلاجة (10)</a>
+    </nav>
+
+    <!-- قسم المجمدات -->
+    <section id="frozen">
+      <div class="section-header">
+        <h2>قسم المجمدات</h2>
+        <span class="count-badge">10 منتجات</span>
+      </div>
+      <div class="grid" id="frozen-grid"></div>
+    </section>
+
+    <!-- قسم الثلاجة -->
+    <section id="chilled">
+      <div class="section-header">
+        <h2>قسم الثلاجة</h2>
+        <span class="count-badge">10 منتجات</span>
+      </div>
+      <div class="grid" id="chilled-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <h3>حابب تشتري أي منتج؟</h3>
+        <p>راسلنا مباشرة على واتساب وهنأكدلك التوفر والتفاصيل والأسعار.</p>
+      </div>
+      <a class="wa-btn" data-wa-general href="#" target="_blank" rel="noopener noreferrer">
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // غيّر الرقم هنا لصيغة دولية بدون أصفار بادئة أو + (مثال مصر: 2010xxxxxxxx)
+    const WHATSAPP_NUMBER = "201000000000";
+
+    const frozenProducts = [
+      { name: "جبنة موتزاريلا مبشورة", desc: "مناسبة للبيتزا والمعجنات بمطاطية ممتازة وتوزيع سهل. محفوظة بالتجميد للحفاظ على القوام." },
+      { name: "سجق شرقي مجمد", desc: "متبل بخلطة شرقية متوازنة جاهز للتسوية السريعة. مثالي للسندوتشات والأطباق الرئيسية." },
+      { name: "برجر لحم بقري", desc: "شرائح لحم متبلة بعناية بدون إضافات زائدة. يحافظ على عصارته أثناء الشوي أو القلي." },
+      { name: "ستربس دجاج مقرمش", desc: "قطع صدور دجاج متبلة ومغطاة بطبقة مقرمشة. سريعة التحضير للأطفال والوجبات السريعة." },
+      { name: "بطاطس نصف مقلية", desc: "أصابع بطاطس مختارة بقرمشة خارجية وطراوة داخلية. مناسبة للقلاية الهوائية أو الزيت." },
+      { name: "كفتة لحم مجمدة", desc: "خلطة لحم مع بقدونس وتوابل خفيفة جاهزة للفرن أو الفحم. مثالية للعزائم والغداء اليومي." },
+      { name: "سمبوسة لحم مفروم", desc: "رقائق مقرمشة محشوة بلحم متبل بعناية. جاهزة للقلي أو الخبز في دقائق." },
+      { name: "خضار مشكل مجمد", desc: "مزيج بسلة وجزر وفاصوليا محفوظة فور الحصاد. يوفر وقت التحضير مع ثبات اللون والنكهة." },
+      { name: "صدور دجاج مخلية", desc: "قطع نظيفة ومقطعة بعناية للطواجن والبانيه والمشاوي. مجمدة بدرجة تحفظ الطراوة." },
+      { name: "كبدة بقري شرائح", desc: "شرائح مختارة مناسبة للردة أو الإسكندراني. سهلة التحضير ومغلفة بإحكام." }
+    ];
+
+    const chilledProducts = [
+      { name: "عسل نحل طبيعي", desc: "عسل نقي بقوام غني ونكهة متوازنة للإفطار والمشروبات. يُحفظ في مكان معتدل أو مبرد حسب الرغبة." },
+      { name: "جبنة قريش طازجة", desc: "جبنة بلدية خفيفة بطعم كريمي طبيعي. مناسبة للسلطات والوجبات اليومية." },
+      { name: "قشطة بلدي طازجة", desc: "قوام كثيف ونكهة حليب أصلية للحلويات والفطير. تُحفظ مبردة لضمان أفضل جودة." },
+      { name: "زبدة طبيعية مبردة", desc: "مثالية للطبخ والخبز والحلويات الشرقية. تمنح غنى واضحًا في الطعم والرائحة." },
+      { name: "لبنة تركية كريمية", desc: "ناعمة وحامضة باعتدال مع زيت الزيتون أو الزعتر. جاهزة للتقديم المباشر." },
+      { name: "زيتون كلاماتا مخلي", desc: "حبات مختارة بنكهة غنية مناسبة للبيتزا والسلطات. محفوظة بمحلول يحافظ على القوام." },
+      { name: "مخلل مشكل بلدي", desc: "تشكيلة جزر وخيار ولفت بتتبيلة متوازنة. يضيف نكهة مميزة بجانب الأوردرات." },
+      { name: "مربى فراولة قطع", desc: "محضرة بقطع فاكهة واضحة وحلاوة معتدلة. مناسبة للسندوتشات والمعجنات." },
+      { name: "طحينة سمسم خام", desc: "طحينة ناعمة 100% للسلطات والمقبلات والحلويات. لا تحتاج إضافات معقدة للتحضير." },
+      { name: "عصير برتقال طبيعي مبرد", desc: "طعم منعش بدون مواد حافظة مضافة. يُنصح بتقديمه باردًا مباشرة." }
+    ];
+
+    function buildWaUrl(text) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderProducts(list, containerId, categoryLabel) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = list.map((item) => {
+        const msg = `مرحبًا، أرغب في الاستفسار عن منتج (${categoryLabel}): ${item.name}`;
+        return `
+          <article class="card">
+            <div>
+              <span class="card-tag">${categoryLabel}</span>
+              <h3>${item.name}</h3>
+              <p>${item.desc}</p>
+            </div>
+            <a class="wa-btn wa-btn-sm" href="${buildWaUrl(msg)}" target="_blank" rel="noopener noreferrer">
+              اسأل عنه واتساب
+            </a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    renderProducts(frozenProducts, "frozen-grid", "مجمدات");
+    renderProducts(chilledProducts, "chilled-grid", "ثلاجة");
+
+    const generalUrl = buildWaUrl("مرحبًا، أريد الاستفسار عن منتجات الكتالوج والطلب.");
+    document.querySelectorAll("[data-wa-general]").forEach((el) => {
+      el.setAttribute("href", generalUrl);
+    });
+  </script>
 </body>
 </html>
