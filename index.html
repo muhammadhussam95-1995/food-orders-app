@@ -41,12 +41,21 @@
       padding: 0 16px;
     }
 
-    /* Header */
+    /* Header / Cover */
     header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      position: relative;
       color: #fff;
-      padding: 28px 0;
+      padding: 46px 0;
       border-bottom: 4px solid var(--primary-soft);
+      background:
+        linear-gradient(120deg, rgba(194, 65, 12, 0.90), rgba(234, 88, 12, 0.72)),
+        url("images/hero-food.jpg") center / cover no-repeat;
+      overflow: hidden;
+    }
+
+    header .container {
+      position: relative;
+      z-index: 1;
     }
 
     .header-inner {
@@ -58,14 +67,16 @@
     }
 
     .brand h1 {
-      font-size: 1.75rem;
+      font-size: 1.9rem;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
     .brand p {
-      color: #ffedd5;
-      font-size: 0.95rem;
+      color: #fff7ed;
+      font-size: 1rem;
+      max-width: 560px;
     }
 
     .wa-btn {
@@ -437,11 +448,19 @@
         .replace(/'/g, "&apos;");
     }
 
-    function fallbackImage(label) {
+    function fallbackImage(label, categoryLabel) {
       const safeLabel = escapeXml(label);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
-        <rect width="400" height="240" fill="#fff7f2"/>
-        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#c2410c" font-family="Tahoma, Arial" font-size="20">${safeLabel}</text>
+      const safeCat = escapeXml(categoryLabel);
+      const isFrozen = categoryLabel === "مجمدات";
+      const bgStart = isFrozen ? "#fff7ed" : "#fff7f2";
+      const accent = isFrozen ? "#ea580c" : "#c2410c";
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+        <rect width="480" height="300" fill="${bgStart}"/>
+        <circle cx="420" cy="52" r="68" fill="#ffedd5"/>
+        <circle cx="65" cy="255" r="78" fill="#fed7aa" fill-opacity="0.55"/>
+        <rect x="34" y="32" width="102" height="30" rx="15" fill="${accent}"/>
+        <text x="85" y="52" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Tahoma, Arial" font-size="14" font-weight="700">${safeCat}</text>
+        <text x="240" y="162" dominant-baseline="middle" text-anchor="middle" fill="#7c2d12" font-family="Tahoma, Arial" font-size="24" font-weight="700">${safeLabel}</text>
       </svg>`;
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
@@ -458,8 +477,9 @@
 
       container.innerHTML = list.map((item) => {
         const msg = `مرحبًا، أرغب في الاستفسار عن منتج (${categoryLabel}): ${item.name}`;
-        const imgSrc = item.img || fallbackImage(item.name);
-        const fallbackSrc = fallbackImage(item.name).replace(/'/g, "&#39;");
+        const fallback = fallbackImage(item.name, categoryLabel);
+        const imgSrc = item.img || fallback;
+        const fallbackAttr = fallback.replace(/'/g, "&#39;");
         return `
           <article class="card">
             <div class="img-wrap">
@@ -468,7 +488,7 @@
                 src="${imgSrc}"
                 alt="${escapeXml(item.name)}"
                 loading="lazy"
-                onerror="this.onerror=null;this.src='${fallbackSrc}';"
+                onerror="this.onerror=null;this.src='${fallbackAttr}';"
               />
               <span class="card-tag">${categoryLabel}</span>
             </div>
